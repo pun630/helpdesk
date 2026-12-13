@@ -1,16 +1,104 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" role="img" aria-labelledby="title desc">
-  <title id="title">HelpDesk interface preview</title><desc id="desc">Illustrative preview of support ticket queue, status metrics, and ticket conversation.</desc>
-  <rect width="1440" height="960" fill="#f5f7f6"/><rect width="244" height="960" fill="#17252d"/><rect x="0" y="0" width="244" height="960" fill="url(#sidebar)"/><defs><linearGradient id="sidebar" x2="0" y2="1"><stop stop-color="#17252d"/><stop offset="1" stop-color="#1c3036"/></linearGradient></defs>
-  <rect x="27" y="26" width="35" height="35" rx="9" fill="#739d96"/><text x="44" y="51" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#17252d">H</text><text x="72" y="43" font-family="Arial" font-size="18" font-weight="700" fill="#f5f7f4">helpdesk<tspan fill="#a9d3c9">.</tspan></text><text x="72" y="57" font-family="Arial" font-size="8" letter-spacing="1.5" fill="#93a0a4">SUPPORT OPERATIONS</text>
-  <text x="28" y="128" font-family="Arial" font-size="9" font-weight="700" letter-spacing="1.4" fill="#819197">WORKSPACE</text><rect x="15" y="144" width="214" height="42" rx="7" fill="#263940"/><rect x="15" y="150" width="2" height="29" fill="#a1d0c4"/><text x="34" y="171" font-family="Arial" font-size="17" fill="#c0cbcc">▤</text><text x="62" y="171" font-family="Arial" font-size="12" fill="#f3fbf8">Ticket queue</text><rect x="187" y="154" width="27" height="22" rx="11" fill="#34515a"/><text x="200" y="169" text-anchor="middle" font-family="Arial" font-size="10" fill="#eaf2ef">8</text><text x="35" y="220" font-family="Arial" font-size="17" fill="#c0cbcc">＋</text><text x="62" y="220" font-family="Arial" font-size="12" fill="#c0cbcc">New request</text><rect x="29" y="755" width="187" height="110" rx="8" fill="#20343b"/><text x="44" y="781" font-family="Arial" font-size="13" font-weight="700" fill="#f5f7f4">Need help?</text><text x="44" y="805" font-family="Arial" font-size="10" fill="#a8b7b8">Open a request and our team</text><text x="44" y="820" font-family="Arial" font-size="10" fill="#a8b7b8">will follow up here.</text><text x="44" y="844" font-family="Arial" font-size="10" font-weight="700" fill="#a9d5cb">Create a ticket ↗</text>
-  <rect x="244" y="0" width="1196" height="65" fill="#fff"/><path d="M244 64.5H1440" stroke="#e5e9e8"/><text x="291" y="39" font-family="Arial" font-size="11" fill="#9aa2a4">Workspace</text><text x="350" y="39" font-family="Arial" font-size="11" fill="#d2d8d7">/</text><text x="365" y="39" font-family="Arial" font-size="11" font-weight="700" fill="#435157">Queue</text><circle cx="1268" cy="33" r="4" fill="#7db28d"/><text x="1278" y="37" font-family="Arial" font-size="10" fill="#6d8c79">All systems operational</text>
-  <text x="291" y="117" font-family="Arial" font-size="9" font-weight="700" letter-spacing="1.4" fill="#829093">SUPPORT CENTER</text><text x="291" y="153" font-family="Arial" font-size="30" font-weight="700" fill="#25343a">Ticket queue</text><text x="291" y="177" font-family="Arial" font-size="11" fill="#899397">Manage incoming requests and keep work moving.</text><rect x="1190" y="124" width="171" height="38" rx="5" fill="#29444b"/><text x="1208" y="148" font-family="Arial" font-size="11" font-weight="700" fill="#fff">＋ New request</text>
-  <g font-family="Arial"><rect x="291" y="206" width="252" height="88" rx="6" fill="#fff" stroke="#e5e9e8"/><text x="308" y="229" font-size="8" font-weight="700" letter-spacing="1" fill="#909b9c">ALL TICKETS</text><text x="308" y="264" font-size="26" font-weight="700" fill="#26343a">24</text><text x="308" y="280" font-size="9" fill="#9aa3a3">in the system</text>
-    <rect x="555" y="206" width="252" height="88" rx="6" fill="#fff" stroke="#e5e9e8"/><text x="572" y="229" font-size="8" font-weight="700" letter-spacing="1" fill="#909b9c">NEW / OPEN</text><text x="572" y="264" font-size="26" font-weight="700" fill="#26343a">8</text><text x="572" y="280" font-size="9" fill="#9aa3a3">awaiting first action</text>
-    <rect x="819" y="206" width="252" height="88" rx="6" fill="#fff" stroke="#e5e9e8"/><text x="836" y="229" font-size="8" font-weight="700" letter-spacing="1" fill="#909b9c">IN PROGRESS</text><text x="836" y="264" font-size="26" font-weight="700" fill="#26343a">11</text><text x="836" y="280" font-size="9" fill="#9aa3a3">being worked on</text>
-    <rect x="1083" y="206" width="278" height="88" rx="6" fill="#fff" stroke="#e5e9e8"/><text x="1100" y="229" font-size="8" font-weight="700" letter-spacing="1" fill="#909b9c">UNASSIGNED</text><text x="1100" y="264" font-size="26" font-weight="700" fill="#26343a">3</text><text x="1100" y="280" font-size="9" fill="#9aa3a3">needs an owner</text></g>
-  <rect x="291" y="313" width="510" height="455" rx="6" fill="#fff" stroke="#e5e9e8"/><text x="310" y="342" font-family="Arial" font-size="14" font-weight="700" fill="#26343a">All requests</text><text x="310" y="360" font-family="Arial" font-size="9" fill="#97a0a0">8 results</text><rect x="309" y="376" width="303" height="30" rx="4" fill="#fafbfa" stroke="#e6eae9"/><text x="322" y="395" font-family="Arial" font-size="9" fill="#9ba3a4">⌕  Search tickets</text><rect x="620" y="376" width="160" height="30" rx="4" fill="#fafbfa" stroke="#e6eae9"/><text x="634" y="395" font-family="Arial" font-size="9" fill="#697579">All statuses  ⌄</text>
-  <g font-family="Arial"><rect x="292" y="418" width="508" height="66" fill="#f2f7f6"/><rect x="292" y="418" width="2" height="66" fill="#4d8c8b"/><circle cx="324" cy="449" r="13" fill="#e4efec"/><text x="324" y="454" text-anchor="middle" font-size="14" fill="#62838a">⌑</text><text x="348" y="445" font-size="10" font-weight="700" fill="#3c4a4f">VPN not connecting</text><text x="348" y="463" font-size="8" fill="#9aa3a4">HD-0008 · San · Dec 11</text><circle cx="678" cy="444" r="3" fill="#c57263"/><text x="687" y="447" font-size="8" fill="#758285">High</text><rect x="717" y="435" width="69" height="19" rx="10" fill="#e9f1f8"/><text x="751" y="448" text-anchor="middle" font-size="8" fill="#58799a">in progress</text>
-    <path d="M292 484H800M292 550H800M292 616H800M292 682H800" stroke="#f0f2f1"/><text x="348" y="511" font-size="10" font-weight="700" fill="#3c4a4f">Cannot access shared drive</text><text x="348" y="529" font-size="8" fill="#9aa3a4">HD-0007 · Nicha · Dec 10</text><text x="348" y="577" font-size="10" font-weight="700" fill="#3c4a4f">New laptop setup</text><text x="348" y="595" font-size="8" fill="#9aa3a4">HD-0006 · Ploy · Dec 10</text><text x="348" y="643" font-size="10" font-weight="700" fill="#3c4a4f">Email sync delay</text><text x="348" y="661" font-size="8" fill="#9aa3a4">HD-0005 · Beam · Dec 09</text></g>
-  <rect x="814" y="313" width="547" height="455" rx="6" fill="#fff" stroke="#e5e9e8"/><text x="835" y="344" font-family="Arial" font-size="9" font-weight="700" fill="#8a9798">HD-0008</text><rect x="897" y="329" width="83" height="20" rx="10" fill="#e9f1f8"/><text x="938" y="343" text-anchor="middle" font-family="Arial" font-size="8" fill="#58799a">in progress</text><text x="835" y="382" font-family="Arial" font-size="18" font-weight="700" fill="#26343a">VPN not connecting</text><text x="835" y="405" font-family="Arial" font-size="9" fill="#919b9b">Submitted by <tspan font-weight="700" fill="#59666b">San</tspan> · Access &amp; accounts · High priority</text><rect x="835" y="424" width="505" height="58" rx="4" fill="#f7f9f8"/><text x="850" y="447" font-family="Arial" font-size="10" fill="#667277">Client shows a connection error when I try to access</text><text x="850" y="465" font-family="Arial" font-size="10" fill="#667277">the office network from home.</text><text x="835" y="510" font-family="Arial" font-size="10" font-weight="700" fill="#526065">Conversation</text><text x="1299" y="510" font-family="Arial" font-size="9" fill="#9aa3a2">2 updates</text><circle cx="849" cy="541" r="12" fill="#dceddf"/><text x="849" y="545" text-anchor="middle" font-family="Arial" font-size="9" font-weight="700" fill="#528168">I</text><text x="872" y="538" font-family="Arial" font-size="9" font-weight="700" fill="#526065">IT Support</text><text x="944" y="538" font-family="Arial" font-size="7" fill="#558477">SUPPORT</text><text x="872" y="557" font-family="Arial" font-size="9" fill="#717e82">We're checking your access. Can you confirm your VPN version?</text><rect x="835" y="700" width="380" height="43" rx="4" fill="#fff" stroke="#e4e9e8"/><text x="849" y="726" font-family="Arial" font-size="9" fill="#a2aaaa">Write a reply…</text><rect x="1225" y="700" width="115" height="38" rx="4" fill="#29444b"/><text x="1282" y="723" text-anchor="middle" font-family="Arial" font-size="10" font-weight="700" fill="#fff">Send reply ↗</text>
+  <title id="title">HelpDesk current workspace preview</title>
+  <desc id="desc">The current HelpDesk support queue, with request summary cards, search, status filter, and a ticket table.</desc>
+  <defs>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8f9f6"/><stop offset="1" stop-color="#f1f4ef"/></linearGradient>
+    <linearGradient id="overview" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edf2eb"/><stop offset="1" stop-color="#e5ede3"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#16281d" flood-opacity=".06"/></filter>
+  </defs>
+  <rect width="1440" height="960" fill="url(#page)"/>
+  <circle cx="1260" cy="110" r="220" fill="#e2eadf" opacity=".3"/>
+  <circle cx="110" cy="910" r="240" fill="#e5e8db" opacity=".25"/>
+
+  <!-- Workspace header -->
+  <rect width="1440" height="72" fill="#ffffff"/>
+  <path d="M0 71.5H1440" stroke="#dfe5dd"/>
+  <g transform="translate(108 18)">
+    <rect width="36" height="36" rx="10" fill="#274638"/>
+    <path d="M9 20v-2a9 9 0 0 1 18 0v2m-18 0v3a3 3 0 0 0 3 3h1v-8h-1a3 3 0 0 0-3 3Zm18 0v3a3 3 0 0 1-3 3h-1v-8h1a3 3 0 0 1 3 2Z" fill="none" stroke="#eff3e9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="48" y="24" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="-.5" fill="#202821">Helpdesk</text>
+  </g>
+  <g transform="translate(1122 18)" font-family="Inter,Arial,sans-serif">
+    <circle cx="18" cy="18" r="18" fill="#e2ebe1"/><text x="18" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#385342">I</text>
+    <text x="47" y="16" font-size="13" font-weight="600" fill="#202821">IT Support</text>
+    <text x="47" y="32" font-size="12" fill="#59645d">Support staff</text>
+    <path d="M188 13h8a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3h-8m-5-5 5-5-5-5m5 5h-13" transform="translate(0 -5)" fill="none" stroke="#59645d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Current overview and quick filters -->
+  <g font-family="Inter,Arial,sans-serif">
+    <rect x="108" y="106" width="1224" height="236" rx="16" fill="url(#overview)" stroke="#dae4d9"/>
+    <text x="132" y="157" font-size="32" font-weight="700" letter-spacing="-1" fill="#202821">Ticket queue</text>
+    <text x="132" y="183" font-size="15" fill="#59645d">Review and respond to requests from your team.</text>
+    <rect x="1150" y="132" width="158" height="46" rx="9" fill="#274638"/>
+    <path d="M1171 155h14m-7-7v14" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="1193" y="160" font-size="14" font-weight="650" fill="#fff">New request</text>
+
+    <g>
+      <rect x="132" y="216" width="380" height="100" rx="11" fill="#fff" stroke="#d8e2d7"/>
+      <rect x="148" y="247" width="38" height="38" rx="9" fill="#edf3eb"/>
+      <path d="M157 263h20v12h-20zm0 0 4-6h12l4 6m-20 4h6l2 3h4l2-3h6" fill="none" stroke="#274638" stroke-width="1.5" stroke-linejoin="round"/>
+      <text x="200" y="255" font-size="13" font-weight="550" fill="#46564c">All requests</text>
+      <text x="200" y="283" font-size="23" font-weight="650" fill="#202821">24</text>
+
+      <rect x="524" y="216" width="380" height="100" rx="11" fill="#fff" stroke="#d8e2d7"/>
+      <rect x="540" y="247" width="38" height="38" rx="9" fill="#edf3eb"/>
+      <circle cx="559" cy="266" r="10" fill="none" stroke="#274638" stroke-width="1.6"/><path d="M559 260v6l4 3" fill="none" stroke="#274638" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="592" y="255" font-size="13" font-weight="550" fill="#46564c">Active</text>
+      <text x="592" y="283" font-size="23" font-weight="650" fill="#202821">13</text>
+
+      <rect x="916" y="216" width="392" height="100" rx="11" fill="#fff" stroke="#d8e2d7"/>
+      <rect x="932" y="247" width="38" height="38" rx="9" fill="#edf3eb"/>
+      <path d="m943 266 5 5 10-11" fill="none" stroke="#274638" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="984" y="255" font-size="13" font-weight="550" fill="#46564c">Completed</text>
+      <text x="984" y="283" font-size="23" font-weight="650" fill="#202821">11</text>
+    </g>
+  </g>
+
+  <!-- Request board -->
+  <g filter="url(#shadow)"><rect x="108" y="366" width="1224" height="516" rx="14" fill="#fff" stroke="#dfe5dd"/></g>
+  <g font-family="Inter,Arial,sans-serif">
+    <rect x="130" y="384" width="400" height="44" rx="9" fill="#fff" stroke="#cdd7ce"/>
+    <circle cx="151" cy="404" r="6.5" fill="none" stroke="#59645d" stroke-width="1.5"/><path d="m156 409 5 5" stroke="#59645d" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="172" y="409" font-size="14" fill="#68746b">Search requests…</text>
+    <rect x="1144" y="384" width="166" height="44" rx="9" fill="#fff" stroke="#cdd7ce"/>
+    <text x="1160" y="410" font-size="14" fill="#202821">All statuses</text>
+    <path d="m1289 401 5 5 5-5" fill="none" stroke="#59645d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="109" y="445" width="1222" height="43" fill="#edf2ed"/>
+    <path d="M109 444.5H1331" stroke="#dfe5dd"/>
+    <text x="132" y="472" font-size="13" font-weight="600" fill="#45544a">Request</text>
+    <text x="712" y="472" font-size="13" font-weight="600" fill="#45544a">Status</text>
+    <text x="850" y="472" font-size="13" font-weight="600" fill="#45544a">Category</text>
+    <text x="1084" y="472" font-size="13" font-weight="600" fill="#45544a">Priority</text>
+    <text x="1192" y="472" font-size="13" font-weight="600" fill="#45544a">Updated</text>
+  </g>
+  <g font-family="Inter,Arial,sans-serif">
+    <path d="M109 489H1331" stroke="#dfe5dd"/>
+    <text x="132" y="519" font-size="15" font-weight="600" fill="#202821">VPN access issue</text><text x="132" y="540" font-size="12" fill="#59645d">HD-0024 <tspan fill="#a4aea6">·</tspan> Example requester</text>
+    <rect x="712" y="502" width="73" height="25" rx="13" fill="#f6eee0"/><circle cx="725" cy="514.5" r="3" fill="#76541f"/><text x="735" y="519" font-size="12" font-weight="550" fill="#76541f">Open</text>
+    <text x="850" y="519" font-size="13" fill="#435048">Network</text><circle cx="1091" cy="514" r="3" fill="#c57263"/><text x="1101" y="519" font-size="13" fill="#435048">High</text><text x="1192" y="519" font-size="13" fill="#435048">Today</text><path d="m1306 511 5 5-5 5" fill="none" stroke="#59645d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M109 555H1331" stroke="#dfe5dd"/>
+    <text x="132" y="585" font-size="15" font-weight="600" fill="#202821">New laptop setup</text><text x="132" y="606" font-size="12" fill="#59645d">HD-0023 <tspan fill="#a4aea6">·</tspan> Example requester</text>
+    <rect x="712" y="568" width="67" height="25" rx="13" fill="#edf0e8"/><circle cx="725" cy="580.5" r="3" fill="#475b44"/><text x="735" y="585" font-size="12" font-weight="550" fill="#475b44">New</text>
+    <text x="850" y="585" font-size="13" fill="#435048">Hardware</text><text x="1084" y="585" font-size="13" fill="#435048">Normal</text><text x="1192" y="585" font-size="13" fill="#435048">Yesterday</text><path d="m1306 577 5 5-5 5" fill="none" stroke="#59645d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M109 621H1331" stroke="#dfe5dd"/>
+    <text x="132" y="651" font-size="15" font-weight="600" fill="#202821">Email not syncing</text><text x="132" y="672" font-size="12" fill="#59645d">HD-0022 <tspan fill="#a4aea6">·</tspan> Example requester</text>
+    <rect x="712" y="634" width="102" height="25" rx="13" fill="#e9eff2"/><circle cx="725" cy="646.5" r="3" fill="#375664"/><text x="735" y="651" font-size="12" font-weight="550" fill="#375664">In progress</text>
+    <text x="850" y="651" font-size="13" fill="#435048">Software</text><text x="1084" y="651" font-size="13" fill="#435048">Normal</text><text x="1192" y="651" font-size="13" fill="#435048">Jun 12</text><path d="m1306 643 5 5-5 5" fill="none" stroke="#59645d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M109 687H1331" stroke="#dfe5dd"/>
+    <text x="132" y="717" font-size="15" font-weight="600" fill="#202821">Shared drive access</text><text x="132" y="738" font-size="12" fill="#59645d">HD-0021 <tspan fill="#a4aea6">·</tspan> Example requester</text>
+    <rect x="712" y="700" width="89" height="25" rx="13" fill="#e4eee3"/><circle cx="725" cy="712.5" r="3" fill="#315e3e"/><text x="735" y="717" font-size="12" font-weight="550" fill="#315e3e">Resolved</text>
+    <text x="850" y="717" font-size="13" fill="#435048">Access &amp; accounts</text><text x="1084" y="717" font-size="13" fill="#435048">Low</text><text x="1192" y="717" font-size="13" fill="#435048">Jun 11</text><path d="m1306 709 5 5-5 5" fill="none" stroke="#59645d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M109 753H1331" stroke="#dfe5dd"/>
+    <text x="132" y="783" font-size="15" font-weight="600" fill="#202821">Software installation request</text><text x="132" y="804" font-size="12" fill="#59645d">HD-0020 <tspan fill="#a4aea6">·</tspan> Example requester</text>
+    <rect x="712" y="766" width="70" height="25" rx="13" fill="#eeefec"/><circle cx="725" cy="778.5" r="3" fill="#4e5952"/><text x="735" y="783" font-size="12" font-weight="550" fill="#4e5952">Closed</text>
+    <text x="850" y="783" font-size="13" fill="#435048">Software</text><text x="1084" y="783" font-size="13" fill="#435048">Normal</text><text x="1192" y="783" font-size="13" fill="#435048">Jun 10</text><path d="m1306 775 5 5-5 5" fill="none" stroke="#59645d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M109 819H1331" stroke="#dfe5dd"/>
+    <text x="132" y="853" font-size="13" fill="#59645d">Showing 5 sample requests <tspan fill="#a4aea6">·</tspan> Search and filter the queue above</text>
+  </g>
 </svg>

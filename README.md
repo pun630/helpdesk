@@ -2,9 +2,9 @@
 
 A full-stack ticket workflow for users and support staff. Users open requests, add replies, search and filter their own tickets. Staff can view the queue, assign work, update priority and status, and see queue totals.
 
-This illustrative UI preview shows the layout; it is not a screenshot of a running instance.
+This preview has been updated to match the current HelpDesk workspace. Ticket names and counts shown in the image are sample content; the app displays live data for the signed-in user.
 
-![HelpDesk interface preview](demo/preview.svg)
+![Current HelpDesk ticket queue interface](demo/preview.svg)
 
 ## Run locally with Docker
 
