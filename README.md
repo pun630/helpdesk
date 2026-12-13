@@ -9,15 +9,28 @@ This illustrative UI preview shows the layout; it is not a screenshot of a runni
 ## Run locally with Docker
 
 1. Install and start Docker Desktop.
-2. In Terminal, open this folder and run `docker compose up --build`.
-3. Open [http://localhost:3000](http://localhost:3000). The API is at [http://localhost:8000/api/tickets/](http://localhost:8000/api/tickets/).
-4. Create a support staff account in another Terminal window:
+2. Clone this repository and enter its folder:
 
    ```bash
+   git clone https://github.com/pun630/helpdesk.git
+   cd helpdesk
+   ```
+
+3. Start the web app, API, and database:
+
+   ```bash
+   docker compose up --build
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000).
+5. In another Terminal window, enter the project folder and create a support staff account:
+
+   ```bash
+   cd helpdesk
    docker compose exec api python manage.py createsuperuser
    ```
 
-5. Create a user account in the app, then sign in with the staff account to see the queue dashboard and staff controls.
+6. Create a requester account in the app and send a sample request. Sign out, then sign in with the staff account to review and update the request.
 
 Stop with `Control+C`; `docker compose down -v` also deletes the local database volume.
 

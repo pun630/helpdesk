@@ -26,8 +26,6 @@ class TicketViewSet(viewsets.ModelViewSet):
         if not request.user.is_staff:
             raise PermissionDenied("Only support staff can update a ticket.")
         return super().update(request, *args, **kwargs)
-    def partial_update(self, request, *args, **kwargs):
-        return self.update(request, *args, **kwargs)
     @decorators.action(detail=True, methods=["post"])
     def comments(self, request, pk=None):
         ticket = self.get_object()

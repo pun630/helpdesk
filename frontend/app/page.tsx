@@ -1,40 +1,28 @@
 "use client";
-import { FormEvent, useEffect, useMemo, useState } from "react";
+
 import { AuthBox } from "../components/AuthBox";
-import { api } from "../lib/api";
+import { Brand } from "../components/Icons";
+import { Workspace } from "../components/Workspace";
 import { useAuth } from "../lib/useAuth";
-type Comment = { id: number; author_name: string; is_staff: boolean; message: string; created_at: string };
-type Ticket = { id: number; owner: number; owner_name: string; title: string; description: string; category: string; priority: string; status: string; assigned_to: number | null; assigned_name: string | null; updated_at: string; comments: Comment[] };
-type Staff = { id: number; username: string; email: string; is_staff: boolean };
-type Queue = { total: number; by_status: Record<string, number>; unassigned: number };
-const states = ["new", "open", "in_progress", "resolved", "closed"];
-const label = (s: string) => s.replaceAll("_", " ");
+
 export default function Home() {
-  const auth = useAuth(); const [tickets, setTickets] = useState<Ticket[]>([]); const [queue, setQueue] = useState<Queue | null>(null); const [staffers, setStaffers] = useState<Staff[]>([]); const [selected, setSelected] = useState<number | null>(null);
-  const [title, setTitle] = useState(""); const [description, setDescription] = useState(""); const [category, setCategory] = useState("Access & accounts"); const [priority, setPriority] = useState("normal"); const [reply, setReply] = useState("");
-  const [search, setSearch] = useState(""); const [filter, setFilter] = useState("all"); const [notice, setNotice] = useState(""); const [busy, setBusy] = useState(false);
-  const visible = useMemo(() => tickets.filter(t => (filter === "all" || t.status === filter) && `${t.title} ${t.description} ${t.owner_name}`.toLowerCase().includes(search.toLowerCase())), [tickets, filter, search]);
-  const current = tickets.find(t => t.id === selected) || visible[0] || null;
-  async function refresh() {
-    if (!auth.session) { setTickets([]); setQueue(null); return; }
-    try { setTickets(await api<Ticket[]>("/tickets/")); if (auth.session.user.is_staff) { setQueue(await api<Queue>("/tickets/dashboard/")); setStaffers(await api<Staff[]>("/auth/staff/")); } else { setQueue(null); setStaffers([]); } }
-    catch (e) { setNotice(e instanceof Error ? e.message : "Could not load tickets"); }
+  const { ready, session, authError, retryAuth, signIn, signUp, signOut } = useAuth();
+
+  if (session) {
+    return <Workspace key={session.token} session={session} signOut={signOut} />;
   }
-  useEffect(() => { if (auth.ready) void refresh(); }, [auth.ready, auth.session?.token]);
-  async function createTicket(e: FormEvent) { e.preventDefault(); setBusy(true); try { const t = await api<Ticket>("/tickets/", { method: "POST", body: JSON.stringify({ title, description, category, priority }) }); setTitle(""); setDescription(""); setSelected(t.id); setNotice("Ticket submitted to the support team."); await refresh(); } catch (err) { setNotice(err instanceof Error ? err.message : "Could not create ticket"); } finally { setBusy(false); } }
-  async function updateTicket(id: number, data: object) { try { await api(`/tickets/${id}/`, { method: "PATCH", body: JSON.stringify(data) }); await refresh(); setNotice("Ticket updated."); } catch (e) { setNotice(e instanceof Error ? e.message : "Could not update ticket"); } }
-  async function addReply(e: FormEvent) { e.preventDefault(); if (!current || !reply.trim()) return; try { await api(`/tickets/${current.id}/comments/`, { method: "POST", body: JSON.stringify({ message: reply }) }); setReply(""); await refresh(); setNotice("Reply added to the history."); } catch (err) { setNotice(err instanceof Error ? err.message : "Could not add reply"); } }
-  return <main className="app-shell">
-    <aside className="sidebar"><a className="logo" href="#"><span className="logo-mark">H</span><span>helpdesk<span className="logo-dot">.</span><small>SUPPORT OPERATIONS</small></span></a><div className="side-label">WORKSPACE</div><a className="side-link active" href="#inbox"><span>▤</span> {auth.session?.user.is_staff ? "Ticket queue" : "My requests"}<span className="side-count">{tickets.length}</span></a><a className="side-link" href="#new-ticket"><span>＋</span> New request</a><div className="side-bottom"><p>Need help?</p><span>Open a request and our team will follow up here.</span><a href="#new-ticket">Create a ticket ↗</a></div><div className="sidebar-foot">HELPDESK DEMO · v1.0</div></aside>
-    <section className="main-area"><header className="topbar"><div><span className="crumb">Workspace</span><span className="crumb-sep">/</span><b>{auth.session?.user.is_staff ? "Queue" : "My requests"}</b></div><div className="top-actions"><span className="live-dot">All systems operational</span><span className="bell">♧</span></div></header>
-      <div className="page-content"><div className="page-title"><div><p className="eyebrow">SUPPORT CENTER</p><h1>{auth.session?.user.is_staff ? "Ticket queue" : "How can we help?"}</h1><p>{auth.session?.user.is_staff ? "Manage incoming requests and keep work moving." : "Create a request and follow every update in one place."}</p></div><a className="button button-dark" href="#new-ticket">＋ New request</a></div>
-        <div className="session-row"><AuthBox {...auth} /><span className="secure-note">◈ Your requests are private to your account</span></div>
-        {auth.session?.user.is_staff && <div className="metric-grid"><article><span>ALL TICKETS</span><b>{queue?.total ?? tickets.length}</b><small>in the system</small></article><article><span>NEW / OPEN</span><b>{(queue?.by_status.new || 0) + (queue?.by_status.open || 0)}</b><small>awaiting first action</small></article><article><span>IN PROGRESS</span><b>{queue?.by_status.in_progress || 0}</b><small>being worked on</small></article><article><span>UNASSIGNED</span><b>{queue?.unassigned || 0}</b><small>needs an owner</small></article></div>}
-        <div className="work-grid" id="inbox"><section className="ticket-list panel"><div className="panel-title"><div><h2>{auth.session?.user.is_staff ? "All requests" : "Your requests"}</h2><span>{visible.length} results</span></div><button className="filter-button">•••</button></div><div className="list-tools"><input aria-label="Search tickets" placeholder="⌕  Search tickets" value={search} onChange={e => setSearch(e.target.value)} /><select aria-label="Filter by status" value={filter} onChange={e => setFilter(e.target.value)}><option value="all">All statuses</option>{states.map(s => <option key={s} value={s}>{label(s)}</option>)}</select></div><div className="ticket-items">{visible.map(t => <button className={`ticket-row ${current?.id === t.id ? "selected" : ""}`} key={t.id} onClick={() => setSelected(t.id)}><span className="ticket-icon">{t.category.includes("Access") ? "⌑" : t.category.includes("Hardware") ? "▣" : "◌"}</span><span className="ticket-summary"><b>{t.title}</b><small>HD-{String(t.id).padStart(4, "0")} · {t.owner_name} · {new Date(t.updated_at).toLocaleDateString()}</small></span><span className={`priority p-${t.priority}`}>{t.priority}</span><span className={`state state-${t.status}`}>{label(t.status)}</span></button>)}{auth.session && visible.length === 0 && <div className="no-tickets">No matching tickets. Create a request to get started.</div>}{!auth.session && <div className="no-tickets">Sign in to view or create requests.</div>}</div></section>
-          <section className="ticket-detail panel">{current ? <><div className="detail-top"><div><span className="ticket-id">HD-{String(current.id).padStart(4, "0")}</span><span className={`state state-${current.status}`}>{label(current.status)}</span></div>{auth.session?.user.is_staff && <select aria-label="Update ticket status" value={current.status} onChange={e => void updateTicket(current.id, { status: e.target.value })}>{states.map(s => <option key={s} value={s}>{label(s)}</option>)}</select>}</div><h2>{current.title}</h2><div className="detail-meta"><span>Submitted by <b>{current.owner_name}</b></span><span>·</span><span>{current.category}</span><span>·</span><span className={`priority p-${current.priority}`}>{current.priority} priority</span></div><div className="description-box"><p>{current.description}</p></div>{auth.session?.user.is_staff && <div className="assign-box"><span>Assigned to</span><select aria-label="Assign ticket to staff" value={current.assigned_to || ""} onChange={e => void updateTicket(current.id, { assigned_to: e.target.value ? Number(e.target.value) : null })}><option value="">Unassigned</option>{staffers.map(staff => <option key={staff.id} value={staff.id}>{staff.username}</option>)}</select></div>}<div className="conversation-head"><b>Conversation</b><span>{current.comments.length} updates</span></div><div className="comments">{current.comments.length ? current.comments.map(c => <article className="comment" key={c.id}><div className={`comment-avatar ${c.is_staff ? "staff" : ""}`}>{c.author_name[0]?.toUpperCase()}</div><div><div className="comment-meta"><b>{c.author_name}</b>{c.is_staff && <span>SUPPORT</span>}<time>{new Date(c.created_at).toLocaleString()}</time></div><p>{c.message}</p></div></article>) : <p className="muted">No replies yet. Add details or wait for the support team.</p>}</div><form className="reply-form" onSubmit={addReply}><textarea aria-label="Reply" placeholder="Write a reply…" value={reply} onChange={e => setReply(e.target.value)} required /><button className="button button-dark" disabled={!auth.session}>Send reply ↗</button></form></> : <div className="detail-empty"><span>⌑</span><b>Select a request</b><p>Choose a ticket from the list to see its updates.</p></div>}</section></div>
-        <section className="create-section panel" id="new-ticket"><div className="create-heading"><div><p className="eyebrow">START A CONVERSATION</p><h2>New support request</h2><p>Tell us what happened and our team will take a look.</p></div><span>01 / 03</span></div><form className="ticket-form" onSubmit={createTicket}><label>Subject<input placeholder="e.g. I can't connect to the office VPN" value={title} onChange={e => setTitle(e.target.value)} required maxLength={160} /></label><label>Description<textarea placeholder="What were you trying to do? What happened? Include any error message." value={description} onChange={e => setDescription(e.target.value)} required rows={4} /></label><div className="form-bottom"><label>Category<select value={category} onChange={e => setCategory(e.target.value)}><option>Access & accounts</option><option>Hardware</option><option>Software</option><option>Network</option><option>Other</option></select></label><label>Priority<select value={priority} onChange={e => setPriority(e.target.value)}><option value="low">Low</option><option value="normal">Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select></label><button className="button button-dark" disabled={!auth.session || busy}>{busy ? "Submitting…" : "Submit request →"}</button></div>{!auth.session && <small className="muted">Sign in or create an account before submitting.</small>}</form></section>
-        <footer className="page-foot">HelpDesk portfolio demo <span>·</span> Next.js + Django REST Framework + PostgreSQL</footer>
-      </div>
-    </section>{notice && <div className="toast">{notice}<button aria-label="Dismiss" onClick={() => setNotice("")}>×</button></div>}
-  </main>;
+
+  if (!ready) {
+    return (
+      <main className="session-loading" aria-busy="true">
+        <div className="session-loading-content">
+          <Brand />
+          <span className="session-loading-indicator" aria-hidden="true" />
+          <p role="status">Restoring your workspace…</p>
+        </div>
+      </main>
+    );
+  }
+
+  return <AuthBox authError={authError} retryAuth={retryAuth} signIn={signIn} signUp={signUp} />;
 }
