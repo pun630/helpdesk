@@ -1,0 +1,8 @@
+.DS_Store
+.env
+db.sqlite3
+__pycache__/
+*.py[cod]
+node_modules/
+.next/
+coverage/
