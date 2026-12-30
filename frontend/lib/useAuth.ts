@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { ApiError, api } from "./api";
+import { ApiError, api, tokenStorageKey } from "./api";
 export type User = { id: number; username: string; email: string; is_staff: boolean };
 export type Session = { token: string; user: User };
 export function useAuth() {
@@ -11,7 +11,7 @@ export function useAuth() {
   const restoreSession = useCallback(async () => {
     setReady(false);
     setAuthError(null);
-    const token = localStorage.getItem("helpdesk-token");
+    const token = localStorage.getItem(tokenStorageKey);
     if (!token) {
       setSession(null);
       setReady(true);
@@ -23,7 +23,7 @@ export function useAuth() {
       setSession({ token, user });
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) {
-        localStorage.removeItem("helpdesk-token");
+        localStorage.removeItem(tokenStorageKey);
         setSession(null);
       } else {
         setAuthError(error instanceof Error ? error.message : "Can’t restore your session. Please try again.");
@@ -35,8 +35,8 @@ export function useAuth() {
 
   useEffect(() => { void restoreSession(); }, [restoreSession]);
 
-  async function signIn(email: string, password: string) { const r = await api<{ token: string }>("/auth/login/", { method: "POST", body: JSON.stringify({ username: email, password }) }); localStorage.setItem("helpdesk-token", r.token); const user = await api<User>("/auth/me/", {}, r.token); setSession({ token: r.token, user }); }
+  async function signIn(email: string, password: string) { const r = await api<{ token: string }>("/auth/login/", { method: "POST", body: JSON.stringify({ username: email, password }) }); localStorage.setItem(tokenStorageKey, r.token); const user = await api<User>("/auth/me/", {}, r.token); setSession({ token: r.token, user }); }
   async function signUp(email: string, password: string) { await api("/auth/register/", { method: "POST", body: JSON.stringify({ username: email, email, password }) }); await signIn(email, password); }
-  function signOut() { localStorage.removeItem("helpdesk-token"); setSession(null); }
+  function signOut() { localStorage.removeItem(tokenStorageKey); setSession(null); }
   return { session, ready, authError, retryAuth: restoreSession, signIn, signUp, signOut };
 }

@@ -4,6 +4,7 @@ import { AuthBox } from "../components/AuthBox";
 import { Brand } from "../components/Icons";
 import { Workspace } from "../components/Workspace";
 import { useAuth } from "../lib/useAuth";
+import { isDemoMode } from "../lib/api";
 import { useEffect, useState } from "react";
 
 export default function Home() {
@@ -36,5 +37,5 @@ export default function Home() {
     );
   }
 
-  return <AuthBox authError={authError} retryAuth={retryAuth} signIn={signIn} signUp={signUp} theme={theme} language={language} toggleTheme={toggleTheme} toggleLanguage={toggleLanguage} motionPaused={motionPaused} toggleMotion={toggleMotion} />;
+  return <AuthBox authError={authError} retryAuth={retryAuth} signIn={signIn} signUp={signUp} theme={theme} language={language} toggleTheme={toggleTheme} toggleLanguage={toggleLanguage} motionPaused={motionPaused} toggleMotion={toggleMotion} demoMode={isDemoMode} />;
 }

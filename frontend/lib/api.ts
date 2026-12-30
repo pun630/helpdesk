@@ -1,4 +1,6 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
+export const isDemoMode = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+export const tokenStorageKey = isDemoMode ? "helpdesk-demo-token" : "helpdesk-token";
 
 export class ApiError extends Error {
   constructor(message: string, public readonly status: number) {
@@ -8,7 +10,12 @@ export class ApiError extends Error {
 }
 
 export async function api<T>(path: string, options: RequestInit = {}, token?: string): Promise<T> {
-  const saved = typeof window === "undefined" ? null : localStorage.getItem("helpdesk-token");
+  if (isDemoMode) {
+    const { demoApi } = await import("./demo");
+    return demoApi<T>(path, options, token);
+  }
+
+  const saved = typeof window === "undefined" ? null : localStorage.getItem(tokenStorageKey);
   const authToken = token || saved;
   const headers = new Headers(options.headers);
   if (!(options.body instanceof FormData)) headers.set("Content-Type", "application/json");

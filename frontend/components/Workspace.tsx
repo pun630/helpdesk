@@ -7,6 +7,8 @@ import type { Session } from "../lib/useAuth";
 import { Brand, Icon } from "./Icons";
 import { RiversideBackdrop } from "./RiversideBackdrop";
 import { RiversideControls } from "./RiversideControls";
+import { isDemoMode } from "../lib/api";
+import { resetDemoData } from "../lib/demo";
 import { riversideIcon, riversideAvatar } from "./riverside-art.js";
 import { NewRequest, PriorityLabel, RequestDetails, StatusBadge } from "./TicketDialogs";
 
@@ -121,6 +123,15 @@ export function Workspace({ session, signOut, theme, language, toggleTheme, togg
           </div>
         </div>
       </header>
+
+      {isDemoMode && (
+        <aside className="demo-banner">
+          <span>{copy("Portfolio demo · changes stay in this browser", "เดโมผลงาน · การเปลี่ยนแปลงเก็บในเบราว์เซอร์นี้")}</span>
+          <button type="button" className="demo-reset" onClick={() => { resetDemoData(); refresh(); }}>
+            {copy("Reset demo data", "รีเซ็ตข้อมูลเดโม")}
+          </button>
+        </aside>
+      )}
 
       <section className="river-heading">          <div className="workspace-heading">
             <div>

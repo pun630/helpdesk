@@ -16,9 +16,10 @@ type AuthBoxProps = {
   toggleLanguage:()=>void;
   motionPaused: boolean;
   toggleMotion:()=>void;
+  demoMode?: boolean;
 };
 
-export function AuthBox({ authError, retryAuth, signIn, signUp, theme, language, toggleTheme, toggleLanguage, motionPaused, toggleMotion }: AuthBoxProps) {
+export function AuthBox({ authError, retryAuth, signIn, signUp, theme, language, toggleTheme, toggleLanguage, motionPaused, toggleMotion, demoMode = false }: AuthBoxProps) {
   const th=language==="th";
   const copy=(en:string,thai:string)=>th?thai:en;
   useEffect(()=>{document.documentElement.lang=language;document.documentElement.dataset.theme=theme},[language,theme]);
@@ -65,6 +66,18 @@ export function AuthBox({ authError, retryAuth, signIn, signUp, theme, language,
     }
   }
 
+  async function enterDemo(role: "requester" | "staff") {
+    setError("");
+    setBusy(true);
+    try {
+      await signIn(role === "staff" ? "demo-staff" : "demo-requester", "");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : copy("Couldn’t open the demo.", "เปิดเดโมไม่สำเร็จ"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <div className="auth-shell">
       <div className="auth-frame riverside-auth">
@@ -81,6 +94,21 @@ export function AuthBox({ authError, retryAuth, signIn, signUp, theme, language,
                 <button type="button" className="button button-primary auth-submit" onClick={retrySession} disabled={retrying}>
                   {retrying ? copy("Reconnecting…", "กำลังเชื่อมต่อ…") : copy("Try again", "ลองอีกครั้ง")}
                 </button>
+              </div>
+            ) : demoMode ? (
+              <div className="auth-heading demo-entry">
+                <span className="demo-kicker">{copy("PORTFOLIO PREVIEW", "ตัวอย่างผลงาน")}</span>
+                <h1>{copy("Explore Riverside Helpdesk", "ลองใช้ Helpdesk Riverside")}</h1>
+                <p>{copy("Choose a role to explore the working request flow. Demo changes stay in this browser.", "เลือกบทบาทเพื่อทดลองการแจ้งและจัดการเคส ข้อมูลเดโมเก็บไว้ในเบราว์เซอร์นี้")}</p>
+                <div className="demo-entry-actions">
+                  <button type="button" className="button button-primary auth-submit" onClick={() => void enterDemo("requester")} disabled={busy}>
+                    {busy ? copy("Opening…", "กำลังเปิด…") : copy("Try as requester", "ลองเป็นผู้แจ้ง")}
+                  </button>
+                  <button type="button" className="button button-outline auth-submit" onClick={() => void enterDemo("staff")} disabled={busy}>
+                    {copy("Try as IT staff", "ลองเป็นเจ้าหน้าที่")}
+                  </button>
+                </div>
+                {error && <p className="form-error" role="alert">{error}</p>}
               </div>
             ) : (
               <>

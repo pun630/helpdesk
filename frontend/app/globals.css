@@ -1,20 +1,3 @@
-@font-face {
-  font-family: Inter;
-  src: url("/fonts/inter-latin.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Noto Sans Thai";
-  src: url("/fonts/noto-sans-thai.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
-}
-
 :root {
   color-scheme: light;
   --canvas: #f5f6f2;
@@ -29,7 +12,7 @@
   --sage: #e2ebe1;
   --ring: #527960;
   --wrap: 1320px;
-  --sans: Inter, "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sans: var(--font-inter), var(--font-noto-thai), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -926,7 +909,7 @@ body{background:var(--canvas);color:var(--ink)}
 .field{color:var(--ink)}
 .button-primary{color:var(--canvas)}
 .button-outline{color:var(--ink)}
-body{background:var(--canvas);color:var(--ink);font-family:Inter,"Noto Sans Thai",system-ui,sans-serif}
+body{background:var(--canvas);color:var(--ink);font-family:var(--sans)}
 .riverside-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .riverside-scene canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .river-header{position:relative;height:316px;border:0;color:var(--ink);background:#98dcf7}
@@ -1032,6 +1015,13 @@ body{background:var(--canvas);color:var(--ink);font-family:Inter,"Noto Sans Thai
 .auth-form{margin-top:32px}.auth-submit{width:100%;min-height:49px}
 .auth-mode{margin-top:20px;text-align:center}
 :root[data-theme="night"] .auth-main{background:var(--canvas)}
+.demo-kicker{display:inline-block;margin-bottom:9px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.12em}
+.demo-entry h1{font-size:clamp(30px,3vw,40px)}
+.demo-entry-actions{display:grid;gap:10px;margin-top:24px}
+.demo-entry-actions .button{margin-top:0}
+.demo-banner{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(1248px,calc(100% - 48px));min-height:42px;margin:0 auto;padding:6px 0;color:var(--muted);font-size:13px}
+.demo-reset{padding:5px 9px;border:1px solid var(--field-line);border-radius:7px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:600}
+.demo-reset:hover{background:var(--surface-soft)}
 @media(max-width:700px){
  .river-header{height:276px}
  .river-header .header-inner{width:calc(100% - 28px);height:64px}
@@ -1041,6 +1031,8 @@ body{background:var(--canvas);color:var(--ink);font-family:Inter,"Noto Sans Thai
  .river-heading .workspace-heading p{display:none}
  .river-heading .new-request-button{min-height:40px;padding-inline:12px}
  .workspace{width:calc(100% - 28px)}
+ .demo-banner{width:calc(100% - 28px);align-items:flex-start;font-size:11px}
+ .demo-reset{flex:0 0 auto;font-size:11px}
  .quick-views{min-height:58px;gap:14px;overflow-x:auto}
  .quick-view-label{font-size:12px}
  .column-category,.column-date,.column-arrow{display:none}
