@@ -1,3 +1,6 @@
+
+import { riversideLogo } from "./riverside-art.js";
+
 const drawings = {
   headset: (
     <>
@@ -18,9 +21,13 @@ const drawings = {
   send: <path d="m21 3-7 18-4-7-7-4 18-7ZM10 14 21 3" />,
   eye: <><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="2.5" /></>,
   eyeOff: <><path d="M3 3l18 18M10.5 5.6c.5-.1 1-.1 1.5-.1 6 0 9.5 6.5 9.5 6.5a14 14 0 0 1-2.5 3.2M6.2 7.2A16 16 0 0 0 2.5 12s3.5 6.5 9.5 6.5a9.6 9.6 0 0 0 4.7-1.3" /></>,
+  pause: <><path d="M8 5v14M16 5v14" /></>,
+  play: <path d="m8 5 11 7-11 7z" />,
 };
 
-export function Icon({ name, size = 20 }: { name: keyof typeof drawings; size?: number }) {
+export type IconName = keyof typeof drawings;
+
+export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   return (
     <svg
       aria-hidden="true"
@@ -38,11 +45,10 @@ export function Icon({ name, size = 20 }: { name: keyof typeof drawings; size?: 
     </svg>
   );
 }
-
 export function Brand() {
   return (
     <div className="brand">
-      <span className="brand-mark"><Icon name="headset" size={21} /></span>
+      <span className="river-logo-mark" dangerouslySetInnerHTML={{ __html: riversideLogo() }} />
       <span>Helpdesk</span>
     </div>
   );

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riverside Helpdesk · ภาพเทียบ</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans Thai", system-ui, sans-serif; background:#f2f4f7; color:#1d2b40; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:28px clamp(16px,3vw,48px) 60px; }
+    header { max-width:1440px; margin:0 auto 24px; }
+    h1 { margin:0 0 8px; font-size:clamp(24px,3vw,38px); }
+    header p { margin:0; color:#637184; }
+    main { max-width:1800px; margin:auto; display:grid; gap:24px; }
+    section { background:white; border:1px solid #dce2e9; border-radius:14px; padding:18px; overflow:hidden; }
+    h2 { font-size:18px; margin:0 0 14px; }
+    .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
+    figure { min-width:0; margin:0; }
+    figcaption { margin:0 0 7px; color:#637184; font-size:13px; }
+    img { display:block; width:100%; height:auto; border:1px solid #dce2e9; background:#f8f8f6; }
+    a { color:inherit; }
+    .mobile-actual { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+    .mobile-actual figcaption { font-size:12px; }
+    .note { margin:12px 0 0; color:#637184; font-size:13px; }
+    @media (max-width:760px) { body { padding:16px 10px 36px; } section { padding:12px; } .pair { grid-template-columns:1fr; } .mobile-actual { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Riverside Helpdesk · ภาพเทียบต้นแบบกับเว็บจริง</h1>
+    <p>ภาพทุกภาพเปิดไฟล์ PNG ขนาดเต็มได้โดยคลิกที่ภาพ เว็บจริงใช้ข้อมูลจากฐานทดสอบ จึงอาจมีจำนวนเคสต่างจากต้นแบบ</p>
+  </header>
+  <main>
+    <section><h2>1. เข้าสู่ระบบ · กลางวัน</h2><div class="pair">
+      <figure><figcaption>ต้นแบบ · signin-day.png</figcaption><a href="../images/signin-day.png"><img src="../images/signin-day.png" alt="ต้นแบบเข้าสู่ระบบกลางวัน"></a></figure>
+      <figure><figcaption>เว็บจริง · signin-day.png</figcaption><a href="signin-day.png"><img src="signin-day.png" alt="เว็บจริงเข้าสู่ระบบกลางวัน"></a></figure>
+    </div></section>
+    <section><h2>2. เข้าสู่ระบบ · กลางคืน</h2><div class="pair">
+      <figure><figcaption>ต้นแบบ · signin-night.png</figcaption><a href="../images/signin-night.png"><img src="../images/signin-night.png" alt="ต้นแบบเข้าสู่ระบบกลางคืน"></a></figure>
+      <figure><figcaption>เว็บจริง · signin-night.png</figcaption><a href="signin-night.png"><img src="signin-night.png" alt="เว็บจริงเข้าสู่ระบบกลางคืน"></a></figure>
+    </div></section>
+    <section><h2>3. คิวงาน · กลางวัน</h2><div class="pair">
+      <figure><figcaption>ต้นแบบ · queue-day.png</figcaption><a href="../images/queue-day.png"><img src="../images/queue-day.png" alt="ต้นแบบคิวงานกลางวัน"></a></figure>
+      <figure><figcaption>เว็บจริง · queue-day.png</figcaption><a href="queue-day.png"><img src="queue-day.png" alt="เว็บจริงคิวงานกลางวัน"></a></figure>
+    </div><p class="note">จำนวนแถวอิงข้อมูลจริงจากฐานทดสอบ</p></section>
+    <section><h2>4. คิวงาน · กลางคืน</h2><div class="pair">
+      <figure><figcaption>ต้นแบบ · queue-night.png</figcaption><a href="../images/queue-night.png"><img src="../images/queue-night.png" alt="ต้นแบบคิวงานกลางคืน"></a></figure>
+      <figure><figcaption>เว็บจริง · queue-night.png</figcaption><a href="queue-night.png"><img src="queue-night.png" alt="เว็บจริงคิวงานกลางคืน"></a></figure>
+    </div><p class="note">จำนวนแถวอิงข้อมูลจริงจากฐานทดสอบ</p></section>
+    <section><h2>5. รายละเอียดเคส · สนทนา</h2><div class="pair">
+      <figure><figcaption>ต้นแบบ · conversation.png</figcaption><a href="../images/conversation.png"><img src="../images/conversation.png" alt="ต้นแบบรายละเอียดและบทสนทนา"></a></figure>
+      <figure><figcaption>เว็บจริง · conversation.png</figcaption><a href="conversation.png"><img src="conversation.png" alt="เว็บจริงรายละเอียดและบทสนทนา"></a></figure>
+    </div></section>
+    <section><h2>6. ฟอร์มแจ้งปัญหา</h2><div class="pair">
+      <figure><figcaption>ต้นแบบ · request.png</figcaption><a href="../images/request.png"><img src="../images/request.png" alt="ต้นแบบฟอร์มแจ้งปัญหา"></a></figure>
+      <figure><figcaption>เว็บจริง · request.png</figcaption><a href="request.png"><img src="request.png" alt="เว็บจริงฟอร์มแจ้งปัญหา"></a></figure>
+    </div></section>
+    <section><h2>7. มือถือ · คิว / รายละเอียด / ฟอร์ม</h2><div class="pair">
+      <figure><figcaption>ต้นแบบ · mobile.png</figcaption><a href="../images/mobile.png"><img src="../images/mobile.png" alt="ต้นแบบสามหน้าจอมือถือ"></a></figure>
+      <div class="mobile-actual">
+        <figure><figcaption>เว็บจริง · คิว</figcaption><a href="mobile-queue.png"><img src="mobile-queue.png" alt="เว็บจริงคิวบนมือถือ"></a></figure>
+        <figure><figcaption>เว็บจริง · สนทนา</figcaption><a href="mobile-conversation.png"><img src="mobile-conversation.png" alt="เว็บจริงรายละเอียดบนมือถือ"></a></figure>
+        <figure><figcaption>เว็บจริง · ฟอร์ม</figcaption><a href="mobile-request.png"><img src="mobile-request.png" alt="เว็บจริงฟอร์มบนมือถือ"></a></figure>
+      </div>
+    </div></section>
+  </main>
+</body>
+</html>

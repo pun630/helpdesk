@@ -17,6 +17,16 @@ import {
 import type { Session, User } from "../lib/useAuth";
 import { Icon } from "./Icons";
 
+type Language = "en" | "th";
+const statusThai: Record<TicketStatus, string> = {
+  new: "ใหม่", open: "รับเรื่องแล้ว", in_progress: "กำลังดำเนินการ", resolved: "แก้ไขแล้ว", closed: "ปิดงาน",
+};
+const priorityThai: Record<TicketPriority, string> = { low: "ต่ำ", normal: "ปกติ", high: "สูง", urgent: "ด่วน" };
+const categoryThai: Record<string, string> = {
+  "Access & accounts": "บัญชีและสิทธิ์เข้าใช้", Hardware: "ฮาร์ดแวร์", Software: "ซอฟต์แวร์", Network: "เครือข่าย", Other: "อื่น ๆ",
+};
+const categoryLabel = (value: string, language: Language) => language === "th" ? categoryThai[value] ?? value : value;
+
 function Drawer({ children, busy, onClose }: { children: ReactNode; busy: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
 
@@ -49,30 +59,32 @@ function Drawer({ children, busy, onClose }: { children: ReactNode; busy: boolea
   );
 }
 
-function CloseButton({ disabled, onClose }: { disabled: boolean; onClose: () => void }) {
+function CloseButton({ disabled, language, onClose }: { disabled: boolean; language: Language; onClose: () => void }) {
   return (
-    <button type="button" className="icon-button close-drawer" aria-label="Close" disabled={disabled} onClick={onClose}>
+    <button type="button" className="icon-button close-drawer" aria-label={language === "th" ? "ปิด" : "Close"} disabled={disabled} onClick={onClose}>
       <Icon name="close" size={21} />
     </button>
   );
 }
 
-export function StatusBadge({ status }: { status: TicketStatus }) {
+export function StatusBadge({ status, language = "en" }: { status: TicketStatus; language?: Language }) {
   return (
     <span className={"status-badge status-" + status}>
       <span className="indicator-dot" aria-hidden="true" />
-      {statusLabels[status]}
+      {language === "th" ? statusThai[status] : statusLabels[status]}
     </span>
   );
 }
 
-export function PriorityLabel({ priority }: { priority: TicketPriority }) {
-  return <span className={priority === "urgent" ? "priority-urgent" : undefined}>{priorityLabels[priority]}</span>;
+export function PriorityLabel({ priority, language = "en" }: { priority: TicketPriority; language?: Language }) {
+  return <span className={priority === "urgent" ? "priority-urgent" : undefined}>{language === "th" ? priorityThai[priority] : priorityLabels[priority]}</span>;
 }
 
-type NewRequestProps = { token: string; onSubmit: (ticket: Ticket) => void; onClose: () => void };
+type NewRequestProps = { token: string; language: Language; onSubmit: (ticket: Ticket) => void; onClose: () => void };
 
-export function NewRequest({ token, onSubmit, onClose }: NewRequestProps) {
+export function NewRequest({ token, language, onSubmit, onClose }: NewRequestProps) {
+  const th = language === "th";
+  const copy = (en: string, thai: string) => th ? thai : en;
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState(categories[0]);
@@ -102,27 +114,27 @@ export function NewRequest({ token, onSubmit, onClose }: NewRequestProps) {
   return (
     <Drawer busy={busy} onClose={onClose}>
       <header className="drawer-header">
-        <h2 id="drawer-title">New request</h2>
-        <CloseButton disabled={busy} onClose={onClose} />
+        <h2 id="drawer-title">{copy("New request", "แจ้งปัญหา")}</h2>
+        <CloseButton disabled={busy} language={language} onClose={onClose} />
       </header>
       <form className="drawer-form" onSubmit={submit}>
         <div className="drawer-body create-body">
           <label className="field">
-            <span>Subject</span>
+            <span>{copy("Subject", "หัวข้อ")}</span>
             <input
               data-initial-focus
               value={title}
               onChange={(event) => setTitle(event.target.value)}
-              placeholder="I can’t connect to the office VPN"
+              placeholder={copy("I can’t connect to the office VPN", "เชื่อมต่อ VPN ของออฟฟิศไม่ได้")}
               maxLength={160}
               required
               disabled={busy}
             />
           </label>
           <label className="field">
-            <span>Description</span>
+            <span>{copy("Description", "รายละเอียด")}</span>
             <textarea
-              placeholder="Describe what happened and include any error message."
+              placeholder={copy("Describe what happened and include any error message.", "อธิบายสิ่งที่เกิดขึ้น พร้อมข้อความแจ้งข้อผิดพลาดถ้ามี")}
               value={description}
               onChange={(event) => setDescription(event.target.value)}
               rows={5}
@@ -132,24 +144,24 @@ export function NewRequest({ token, onSubmit, onClose }: NewRequestProps) {
           </label>
           <div className="field-grid">
             <label className="field">
-              <span>Category</span>
+              <span>{copy("Category", "ประเภท")}</span>
               <select value={category} onChange={(event) => setCategory(event.target.value)} disabled={busy}>
-                {categories.map((item) => <option key={item}>{item}</option>)}
+                {categories.map((item) => <option key={item} value={item}>{categoryLabel(item, language)}</option>)}
               </select>
             </label>
             <label className="field">
-              <span>Priority</span>
+              <span>{copy("Priority", "ความสำคัญ")}</span>
               <select value={priority} onChange={(event) => setPriority(event.target.value as TicketPriority)} disabled={busy}>
-                {priorities.map((item) => <option key={item} value={item}>{priorityLabels[item]}</option>)}
+                {priorities.map((item) => <option key={item} value={item}>{language === "th" ? priorityThai[item] : priorityLabels[item]}</option>)}
               </select>
             </label>
           </div>
           {error && <p className="form-error" role="alert">{error}</p>}
         </div>
-        <footer className="drawer-footer drawer-actions">
-          <button type="button" className="button button-outline" onClick={onClose} disabled={busy}>Cancel</button>
+      <footer className="drawer-footer drawer-actions">
+          <button type="button" className="button button-outline" onClick={onClose} disabled={busy}>{copy("Cancel", "ยกเลิก")}</button>
           <button type="submit" className="button button-primary" disabled={busy || !title.trim() || !description.trim()}>
-            {busy ? "Submitting…" : "Submit request"}
+            {busy ? copy("Submitting…", "กำลังส่ง…") : copy("Submit request", "ส่งคำขอ")}
           </button>
         </footer>
       </form>
@@ -161,14 +173,16 @@ type TicketChanges = Partial<Pick<Ticket, "status" | "priority" | "assigned_to">
 type RequestDetailsProps = {
   ticket: Ticket;
   session: Session;
+  language: Language;
   submitted?: boolean;
   onChange: (ticket: Ticket) => void;
   onClose: () => void;
 };
 
-const dateAndTime = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" });
-
-export function RequestDetails({ ticket, session, submitted, onChange, onClose }: RequestDetailsProps) {
+export function RequestDetails({ ticket, session, language, submitted, onChange, onClose }: RequestDetailsProps) {
+  const th = language === "th";
+  const copy = (en: string, thai: string) => th ? thai : en;
+  const dateAndTime = new Intl.DateTimeFormat(th ? "th-TH" : "en", { dateStyle: "medium", timeStyle: "short" });
   const [reply, setReply] = useState("");
   const [pending, setPending] = useState<"update" | "reply" | null>(null);
   const [updateError, setUpdateError] = useState("");
@@ -243,75 +257,75 @@ export function RequestDetails({ ticket, session, submitted, onChange, onClose }
       <header className="drawer-header">
         <div className="drawer-ticket-label">
           <span className="ticket-reference">{ticketReference(ticket.id)}</span>
-          <StatusBadge status={ticket.status} />
+          <StatusBadge status={ticket.status} language={language} />
         </div>
-        <CloseButton disabled={busy} onClose={onClose} />
+        <CloseButton disabled={busy} language={language} onClose={onClose} />
       </header>
       <div className="drawer-body details-body">
         {submitted && (
-          <p className="form-success" role="status"><Icon name="check" size={17} />Request submitted.</p>
+          <p className="form-success" role="status"><Icon name="check" size={17} />{copy("Request submitted.", "ส่งคำขอแล้ว")}</p>
         )}
         <h2 id="drawer-title">{ticket.title}</h2>
         <dl className="request-meta">
-          <div><dt>Category</dt><dd>{ticket.category}</dd></div>
-          <div><dt>Priority</dt><dd><PriorityLabel priority={ticket.priority} /></dd></div>
-          <div><dt>Updated</dt><dd><time dateTime={ticket.updated_at}>{dateAndTime.format(new Date(ticket.updated_at))}</time></dd></div>
-          {user.is_staff && <div><dt>Requested by</dt><dd>{ticket.owner_name}</dd></div>}
+          <div><dt>{copy("Category", "ประเภท")}</dt><dd>{categoryLabel(ticket.category, language)}</dd></div>
+          <div><dt>{copy("Priority", "ความสำคัญ")}</dt><dd><PriorityLabel priority={ticket.priority} language={language} /></dd></div>
+          <div><dt>{copy("Updated", "อัปเดต")}</dt><dd><time dateTime={ticket.updated_at}>{dateAndTime.format(new Date(ticket.updated_at))}</time></dd></div>
+          {user.is_staff && <div><dt>{copy("Requested by", "ผู้แจ้ง")}</dt><dd>{ticket.owner_name}</dd></div>}
           {!user.is_staff && ticket.assigned_name && (
-            <div><dt>Assigned to</dt><dd>{ticket.assigned_name}</dd></div>
+            <div><dt>{copy("Assigned to", "ผู้รับผิดชอบ")}</dt><dd>{ticket.assigned_name}</dd></div>
           )}
         </dl>
         <div className="request-description">{ticket.description}</div>
 
         {user.is_staff && (
           <fieldset className="staff-controls">
-            <legend>Manage request</legend>
+            <legend>{copy("Manage request", "จัดการคำขอ")}</legend>
             <div className="field-grid">
               <label className="field">
-                <span>Status</span>
+                <span>{copy("Status", "สถานะ")}</span>
                 <select
                   value={ticket.status}
                   disabled={busy}
                   onChange={(event) => void update({ status: event.target.value as TicketStatus })}
                 >
-                  {statuses.map((item) => <option key={item} value={item}>{statusLabels[item]}</option>)}
+                  {statuses.map((item) => <option key={item} value={item}>{th ? statusThai[item] : statusLabels[item]}</option>)}
                 </select>
               </label>
               <label className="field">
-                <span>Priority</span>
+                <span>{copy("Priority", "ความสำคัญ")}</span>
                 <select
                   value={ticket.priority}
                   disabled={busy}
                   onChange={(event) => void update({ priority: event.target.value as TicketPriority })}
                 >
-                  {priorities.map((item) => <option key={item} value={item}>{priorityLabels[item]}</option>)}
+                  {priorities.map((item) => <option key={item} value={item}>{th ? priorityThai[item] : priorityLabels[item]}</option>)}
                 </select>
               </label>
               <label className="field assignee-field">
-                <span>Assigned to</span>
+                <span>{copy("Assigned to", "ผู้รับผิดชอบ")}</span>
                 <select
                   value={ticket.assigned_to ?? ""}
                   disabled={busy || !Array.isArray(staff)}
                   onChange={(event) => void update({ assigned_to: event.target.value ? Number(event.target.value) : null })}
                 >
-                  <option value="">Unassigned</option>
-                  {currentAssignee && <option value={ticket.assigned_to ?? ""}>{ticket.assigned_name || "Current assignee"}</option>}
+                  <option value="">{copy("Unassigned", "ยังไม่มีผู้รับ")}</option>
+                  {currentAssignee && <option value={ticket.assigned_to ?? ""}>{ticket.assigned_name || copy("Current assignee", "ผู้รับผิดชอบปัจจุบัน")}</option>}
                   {staffOptions.map((person) => <option key={person.id} value={person.id}>{person.username}</option>)}
                 </select>
               </label>
             </div>
-            {staff === "error" && <p className="field-hint">Couldn’t load the staff list. Reopen the request to try again.</p>}
+            {staff === "error" && <p className="field-hint">{copy("Couldn’t load the staff list. Reopen the request to try again.", "โหลดรายชื่อเจ้าหน้าที่ไม่สำเร็จ ปิดแล้วเปิดคำขอนี้อีกครั้ง")}</p>}
             {updateError && <p className="form-error" role="alert">{updateError}</p>}
             <div className="save-feedback" role="status">
-              {pending === "update" ? "Saving…" : saved ? "Changes saved." : ""}
+              {pending === "update" ? copy("Saving…", "กำลังบันทึก…") : saved ? copy("Changes saved.", "บันทึกแล้ว") : ""}
             </div>
           </fieldset>
         )}
 
         <section className="conversation" aria-labelledby="conversation-title">
-          <h3 id="conversation-title">Conversation</h3>
+          <h3 id="conversation-title">{copy("Conversation", "การสนทนา")}</h3>
           {ticket.comments.length === 0 ? (
-            <p className="muted-text">No replies yet.</p>
+            <p className="muted-text">{copy("No replies yet.", "ยังไม่มีการตอบกลับ")}</p>
           ) : (
             <ol className="comment-list">
               {ticket.comments.map((comment) => (
@@ -322,7 +336,7 @@ export function RequestDetails({ ticket, session, submitted, onChange, onClose }
                   <div className="comment-content">
                     <div className="comment-byline">
                       <strong>{comment.author_name}</strong>
-                      {comment.is_staff && <span className="staff-label">IT support</span>}
+                      {comment.is_staff && <span className="staff-label">{copy("IT support", "ทีมไอที")}</span>}
                     </div>
                     <time dateTime={comment.created_at}>{dateAndTime.format(new Date(comment.created_at))}</time>
                     <p>{comment.message}</p>
@@ -336,9 +350,9 @@ export function RequestDetails({ ticket, session, submitted, onChange, onClose }
 
       <form className="drawer-footer reply-form" onSubmit={sendReply}>
         <label className="field">
-          <span className="sr-only">Reply</span>
+          <span className="sr-only">{copy("Reply", "ตอบกลับ")}</span>
           <textarea
-            placeholder="Write a reply…"
+            placeholder={copy("Write a reply…", "เขียนข้อความตอบกลับ…")}
             value={reply}
             onChange={(event) => setReply(event.target.value)}
             rows={2}
@@ -351,7 +365,7 @@ export function RequestDetails({ ticket, session, submitted, onChange, onClose }
         <div className="drawer-actions">
           <button type="submit" className="button button-primary" disabled={busy || !reply.trim()}>
             <Icon name="send" size={16} />
-            {pending === "reply" ? "Sending…" : "Send reply"}
+            {pending === "reply" ? copy("Sending…", "กำลังส่ง…") : copy("Send reply", "ส่งข้อความ")}
           </button>
         </div>
       </form>
